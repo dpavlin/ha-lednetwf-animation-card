@@ -150,7 +150,10 @@ Add your entry, run `node --check lednetwf-animation-card.js`, bump the resource
 ## Credits
 
 - [`8none1/lednetwf_ble`](https://github.com/8none1/lednetwf_ble) — Home Assistant integration and protocol documentation.
-- Reverse engineering references: `8none1/zengge_lednetwf`, `rabidpaperclip/magichome2-ble`, `mjg59/python-zengge`, `Bluetooth-Devices/led-ble`.
+- [`8none1/zengge_lednetwf`](https://github.com/8none1/zengge_lednetwf) — retired predecessor with the original reverse engineering notes.
+- [`rabidpaperclip/magichome2-ble`](https://github.com/rabidpaperclip/magichome2-ble) — archived BLE protocol docs + ESPHome integration for MagicHome2/SurpLife/YIQU lights.
+- [`mjg59/python-zengge`](https://github.com/mjg59/python-zengge) — Python module for controlling Zengge Bluetooth LED bulbs.
+- [`Bluetooth-Devices/led-ble`](https://github.com/Bluetooth-Devices/led-ble) — Python library for controlling a wide range of LED BLE devices.
 
 ## License
 
