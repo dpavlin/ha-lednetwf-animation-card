@@ -120,6 +120,8 @@ The card generates a pattern string for each frame and calls `lednetwf_ble/paint
 
 `motion: {name: "still"}` forces the controller's own motion off so the streamed picture is not animated by the device. The controller does not store custom effects; animations run while the card is playing.
 
+The card advances the animation by a capped time step per frame (`MAX_ANIM_STEP = 0.1 s`), so if the BLE link is slower than 10 fps the animation slows down smoothly instead of skipping. A minimum 50 ms gap (`MIN_FRAME_GAP_MS`) is left between frames so other BLE devices get radio time.
+
 ## Troubleshooting
 
 - **"Configuration error"**: the resource did not load. Check the resource URL and type (JavaScript Module), then hard-refresh. Bump the `?v=N` query string after updating the file.

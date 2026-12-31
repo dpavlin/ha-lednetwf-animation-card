@@ -18,6 +18,12 @@
  */
 
 const WS_UPDATE = 'lednetwf_ble/paint/update';
+// Maximum animation time advanced per frame (seconds). If the BLE link is
+// slower than 10 fps, the animation slows down smoothly instead of skipping.
+const MAX_ANIM_STEP = 0.1;
+// Minimum gap between the end of one frame send and the next frame (ms), so
+// other BLE devices get radio time.
+const MIN_FRAME_GAP_MS = 50;
 
 function clamp(v, lo, hi) {
   return Math.max(lo, Math.min(hi, v));
@@ -409,7 +415,8 @@ class LednetwfAnimationCard extends HTMLElement {
     this._animIndex = 0;
     this._playing = false;
     this._timer = null;
-    this._startTime = 0;
+    this._animTime = 0;
+    this._lastTickTime = 0;
     this._frame = 0;
     this._fps = 10;
     this._brightness = 100;
@@ -791,7 +798,8 @@ class LednetwfAnimationCard extends HTMLElement {
     if (this._playing) return;
     this._playing = true;
     this._error = '';
-    this._startTime = performance.now();
+    this._animTime = 0;
+    this._lastTickTime = 0;
     this._frame = 0;
     this._lastFrameTime = 0;
     this._measuredFps = 0;
@@ -815,7 +823,10 @@ class LednetwfAnimationCard extends HTMLElement {
   async _tick() {
     if (!this._playing) return;
     const now = performance.now();
-    const t = ((now - this._startTime) / 1000) * this._speed;
+    const dt = this._lastTickTime ? (now - this._lastTickTime) / 1000 : 0;
+    this._lastTickTime = now;
+    this._animTime += Math.max(0, Math.min(dt, MAX_ANIM_STEP)) * this._speed;
+    const t = this._animTime;
     const n = this._ledCount();
     const anim = ANIMATIONS[this._animIndex];
     const colors = anim.fn(t, n, { brightness: this._brightness });
@@ -852,7 +863,7 @@ class LednetwfAnimationCard extends HTMLElement {
 
     if (!this._playing) return;
     const interval = 1000 / this._fps;
-    const delay = Math.max(0, interval - elapsed);
+    const delay = Math.max(MIN_FRAME_GAP_MS, interval - elapsed);
     this._timer = setTimeout(() => this._tick(), delay);
   }
 }

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1 (2026-12-31)
+
+- Smooth animation timing: advance by a capped time step per frame so slow BLE links slow the animation down instead of skipping.
+- Leave a minimum 50 ms gap between frames so other BLE devices get radio time.
+
 ## 1.0.0 (2026-12-26)
 
 - Initial release.
